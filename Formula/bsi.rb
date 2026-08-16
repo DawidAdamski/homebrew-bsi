@@ -7,8 +7,12 @@
 class Bsi < Formula
   desc "Review and verify install scripts instead of piping them into a shell"
   homepage "https://github.com/DawidAdamski/bullshitinstallation"
-  version "0.1.0"
   license any_of: ["MIT", "Apache-2.0"]
+
+  head do
+    url "https://github.com/DawidAdamski/bullshitinstallation.git", branch: "main"
+    depends_on "rust" => :build
+  end
 
   on_macos do
     on_arm do
@@ -30,11 +34,6 @@ class Bsi < Formula
       url "https://github.com/DawidAdamski/bullshitinstallation/releases/download/v0.1.0/bsi-x86_64-unknown-linux-gnu.tar.gz"
       sha256 "de921a7a942ecda6fb2d7389e77baad0df24441cc83fbc38fdb99010104608ff"
     end
-  end
-
-  head do
-    url "https://github.com/DawidAdamski/bullshitinstallation.git", branch: "main"
-    depends_on "rust" => :build
   end
 
   def install
